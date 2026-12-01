@@ -7,14 +7,14 @@ A prompt-cache meter for [Claude Code](https://code.claude.com)'s status line. I
   <img alt="Claude Code's status line under the prompt: 'cache' with a green 'warm', read 37.8k · write 0 · uncached 2, then at the right end 'hit rate', the split bar, 100.0% | 60:00" src="https://raw.githubusercontent.com/horizon-loop/agent-cache-meter/main/docs/screenshots/claude-statusline.png">
 </picture>
 
-It is the [agent-cache-meter](https://github.com/horizon-loop/agent-cache-meter) meter, the same code omp's `omp-cache-meter` extension runs, for Claude Code. [Why it matters](https://github.com/horizon-loop/agent-cache-meter#why-it-matters) shows in two charts what an expired cache and a large context cost.
+It is the [agent-cache-meter](https://github.com/horizon-loop/agent-cache-meter) meter, the same code omp's `@horizonloop/omp-cache-meter` extension runs, for Claude Code. [Why it matters](https://github.com/horizon-loop/agent-cache-meter#why-it-matters) shows in two charts what an expired cache and a large context cost.
 
 ## Install
 
 Needs Node.js 18 or later and Claude Code 2.1.251 or later.
 
 ```sh
-npx claude-cache-meter install
+npx @horizonloop/claude-cache-meter install
 ```
 
 `install` installs the package globally and sets `statusLine` in `~/.claude/settings.json` (the old file is kept as `settings.json.bak`). If you already have a status line it stops and changes nothing. Claude Code picks the new status line up right away; the meter appears after the next response.
@@ -26,7 +26,7 @@ Or as a Claude Code plugin, which runs the same command for you:
 /cache-meter:setup
 ```
 
-To remove it: `claude-cache-meter uninstall`, then `npm uninstall -g claude-cache-meter`.
+To remove it: `claude-cache-meter uninstall`, then `npm uninstall -g @horizonloop/claude-cache-meter`.
 
 ## The meter
 

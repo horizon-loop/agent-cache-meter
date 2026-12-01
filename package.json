@@ -1,6 +1,6 @@
 {
-  "name": "omp-cache-meter",
-  "version": "0.1.1",
+  "name": "@horizonloop/omp-cache-meter",
+  "version": "0.1.2",
   "description": "Prompt-cache meter for omp: read/write/uncached split, a countdown to expiry, and whether /compact pays for itself on a cold cache.",
   "keywords": [
     "omp",
@@ -12,6 +12,9 @@
     "tern"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "Andrei Verdes (https://github.com/andreiverdes)",
   "homepage": "https://github.com/horizon-loop/agent-cache-meter#readme",
   "repository": {

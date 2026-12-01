@@ -12,8 +12,10 @@ import { pricing } from "./prices";
 import { claudeHost } from "./profile";
 import { CLAUDE_DIR, dig, loadSession, modelFor, parseInput, type StatusInput } from "./session";
 
-const VERSION = "0.1.3";
-const NAME = "claude-cache-meter";
+const VERSION = "0.1.4";
+// The npm package, and the command it installs. The status line's path contains BIN for old and new installs alike.
+const PKG = "@horizonloop/claude-cache-meter";
+const BIN = "claude-cache-meter";
 const SETTINGS_FILE = path.join(CLAUDE_DIR, "cache-meter.json");
 const CLAUDE_SETTINGS = path.join(CLAUDE_DIR, "settings.json");
 
@@ -105,8 +107,8 @@ function writeClaudeSettings(settings: Record<string, unknown>): void {
 function install(): void {
 	const settings = readClaudeSettings();
 	const existing = settings.statusLine;
-	if (existing !== undefined && !String(dig(existing, "command") ?? "").includes(NAME)) {
-		console.error(`${CLAUDE_SETTINGS} already has a status line:\n  ${JSON.stringify(existing)}\nRemove it first, or keep it; ${NAME} won't overwrite it.`);
+	if (existing !== undefined && !String(dig(existing, "command") ?? "").includes(BIN)) {
+		console.error(`${CLAUDE_SETTINGS} already has a status line:\n  ${JSON.stringify(existing)}\nRemove it first, or keep it; ${BIN} won't overwrite it.`);
 		process.exitCode = 1;
 		return;
 	}
@@ -114,11 +116,11 @@ function install(): void {
 	const globalRoot = execFileSync("npm", ["root", "-g"], { encoding: "utf8" }).trim();
 	const isGlobal = fs.existsSync(globalRoot) && fs.realpathSync(process.argv[1] ?? "").startsWith(fs.realpathSync(globalRoot));
 	if (!isGlobal) {
-		console.log(`Installing ${NAME}@${VERSION} globally…`);
+		console.log(`Installing ${PKG}@${VERSION} globally…`);
 		try {
-			execFileSync("npm", ["install", "-g", `${NAME}@${VERSION}`], { stdio: "inherit" });
+			execFileSync("npm", ["install", "-g", `${PKG}@${VERSION}`], { stdio: "inherit" });
 		} catch {
-			console.error(`npm install -g ${NAME}@${VERSION} failed (output above); the status line was not set.`);
+			console.error(`npm install -g ${PKG}@${VERSION} failed (output above); the status line was not set.`);
 			process.exitCode = 1;
 			return;
 		}
@@ -126,25 +128,25 @@ function install(): void {
 	// npm's global root is a stable path; the shell Claude Code runs the status line in may lack npm's global bin on
 	// PATH, and npx puts its own temporary bin first, so a PATH lookup here would find the wrong copy. `node` stays a
 	// PATH lookup: Homebrew's own path to it changes with every Node upgrade.
-	const script = path.join(globalRoot, NAME, "dist", `${NAME}.js`);
+	const script = path.join(globalRoot, PKG, "dist", `${BIN}.js`);
 	settings.statusLine = { type: "command", command: `node ${JSON.stringify(script)}`, refreshInterval: 1 };
 	writeClaudeSettings(settings);
 	console.log(`Status line set in ${CLAUDE_SETTINGS} (previous file kept as settings.json.bak).`);
-	console.log(`Claude Code picks it up right away. Settings: ${SETTINGS_FILE}. Remove: ${NAME} uninstall.`);
+	console.log(`Claude Code picks it up right away. Settings: ${SETTINGS_FILE}. Remove: ${BIN} uninstall.`);
 }
 
 /** `uninstall`: removes the status line this tool set, and its session state. */
 function uninstall(): void {
 	const settings = readClaudeSettings();
-	if (String(dig(settings.statusLine, "command") ?? "").includes(NAME)) {
+	if (String(dig(settings.statusLine, "command") ?? "").includes(BIN)) {
 		delete settings.statusLine;
 		writeClaudeSettings(settings);
 		console.log(`Status line removed from ${CLAUDE_SETTINGS}.`);
 	} else {
-		console.log(`${CLAUDE_SETTINGS} has no ${NAME} status line; left unchanged.`);
+		console.log(`${CLAUDE_SETTINGS} has no ${BIN} status line; left unchanged.`);
 	}
 	fs.rmSync(path.join(CLAUDE_DIR, "cache-meter"), { recursive: true, force: true });
-	console.log(`To remove the package too: npm uninstall -g ${NAME}`);
+	console.log(`To remove the package too: npm uninstall -g ${PKG}`);
 }
 
 const [cmd] = process.argv.slice(2);
@@ -153,10 +155,10 @@ else if (cmd === "uninstall") uninstall();
 else if (cmd === "panel") panel();
 else if (cmd === "--version" || cmd === "-v") console.log(VERSION);
 else if (cmd === undefined && !process.stdin.isTTY) statusLine(fs.readFileSync(0, "utf8"));
-else console.log(`${NAME} ${VERSION}: the omp cache meter as Claude Code's status line.
+else console.log(`${BIN} ${VERSION}: the omp cache meter as Claude Code's status line.
 
-  ${NAME} install     set it as your status line (~/.claude/settings.json)
-  ${NAME} uninstall   remove it
-  ${NAME} panel       this directory's newest session: totals and the last requests
+  ${BIN} install     set it as your status line (~/.claude/settings.json)
+  ${BIN} uninstall   remove it
+  ${BIN} panel       this directory's newest session: totals and the last requests
 
 Claude Code runs it with the session JSON on stdin.`);

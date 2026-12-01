@@ -1,6 +1,6 @@
 {
-  "name": "claude-cache-meter",
-  "version": "0.1.3",
+  "name": "@horizonloop/claude-cache-meter",
+  "version": "0.1.4",
   "description": "Prompt-cache meter as Claude Code's status line: read/write/uncached split, a countdown to expiry, and what /compact saves on a cold cache.",
   "keywords": [
     "claude-code",
@@ -12,6 +12,9 @@
     "tern"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "Andrei Verdes (https://github.com/andreiverdes)",
   "homepage": "https://github.com/horizon-loop/agent-cache-meter/tree/main/claude-code#readme",
   "repository": {

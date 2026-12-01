@@ -36,7 +36,7 @@ The repo has three parts:
 | Part | Runs in | Does |
 |---|---|---|
 | [`omp-extension/`](omp-extension) | omp | Draws the meter above the composer and adds the `/cache` panel and `/cache settings`. In a Tern pane it also writes one state file per pane. |
-| [`claude-code/`](claude-code) | Claude Code | The same meter as Claude Code's status line (npm: `claude-cache-meter`), built from the extension's meter code, plus a `panel` command. In a Tern pane it writes the same state file. |
+| [`claude-code/`](claude-code) | Claude Code | The same meter as Claude Code's status line (npm: `@horizonloop/claude-cache-meter`), built from the extension's meter code, plus a `panel` command. In a Tern pane it writes the same state file. |
 | [`tern-plugin/`](tern-plugin) | Tern | Reads those state files. It adds a status-line segment, a countdown on tab titles, a toast shortly before an agent's cache expires, and a canvas listing every agent. |
 
 The omp extension and the Claude Code status line each work on their own in any terminal. The Tern plugin needs one of them.
@@ -47,18 +47,20 @@ Tested on omp 18.12.6, Claude Code 2.1.311 and Tern 0.9.13.
 
 ```sh
 # omp
-omp install omp-cache-meter
+omp install @horizonloop/omp-cache-meter
 
 # Claude Code
-npx claude-cache-meter install
+npx @horizonloop/claude-cache-meter install
 
 # Tern (optional)
 tern plugin install github.com/horizon-loop/agent-cache-meter/tern-plugin
 ```
 
-omp sessions that are already running pick up the extension only after a restart. To update, run `omp plugin upgrade omp-cache-meter` and `tern plugin install github.com/horizon-loop/agent-cache-meter/tern-plugin --force`; to remove, `omp plugin uninstall omp-cache-meter` and `tern plugin remove cache-meter`.
+omp sessions that are already running pick up the extension only after a restart. To update, run `omp plugin upgrade @horizonloop/omp-cache-meter` and `tern plugin install github.com/horizon-loop/agent-cache-meter/tern-plugin --force`; to remove, `omp plugin uninstall @horizonloop/omp-cache-meter` and `tern plugin remove cache-meter`.
 
 `omp install github:horizon-loop/agent-cache-meter` installs the extension straight from this repository instead of npm.
+
+The npm packages moved to the `@horizonloop` scope in 0.1.2 and 0.1.4. If you installed the old unscoped ones, remove them first: `omp plugin uninstall omp-cache-meter`, and `npm uninstall -g claude-cache-meter` before `npx @horizonloop/claude-cache-meter install`.
 
 In Claude Code you can install it as a plugin instead: `/plugin install cache-meter --marketplace horizon-loop/agent-cache-meter`, then `/cache-meter:setup`. [`claude-code/`](claude-code#readme) covers the status line's states, its `panel` command and its settings.
 
