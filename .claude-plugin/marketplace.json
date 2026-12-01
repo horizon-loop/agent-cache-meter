@@ -2,8 +2,8 @@
   "name": "agent-cache-meter",
   "description": "Prompt-cache meter for Claude Code's status line",
   "owner": {
-    "name": "Andrei Verdes",
-    "url": "https://github.com/andreiverdes"
+    "name": "HorizonLoop",
+    "url": "https://github.com/horizon-loop"
   },
   "plugins": [
     {
