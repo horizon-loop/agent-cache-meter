@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/agent-cache-meter-card.png" alt="Agent Cache Meter: know before your prompt cache goes cold. Hit rate, the countdown to expiry, and what /compact saves. A HorizonLoop project." width="100%"></p>
+
 # agent-cache-meter
 
 A prompt-cache meter for [omp](https://github.com/can1357/oh-my-pi) and [Claude Code](https://code.claude.com). It shows how many tokens each request read from the cache, wrote to it and sent uncached, and counts down to the cache's expiry. When the cache goes cold it says what rebuilding it costs and whether `/compact` pays for itself. It also includes a plugin for Tern, Stencil's terminal, that shows every agent's cache in one place.
@@ -180,3 +182,5 @@ The omp screenshots were rendered offscreen with `tern shot`: the extension's ow
 ## License
 
 [MIT](LICENSE)
+
+Agent Cache Meter is a [HorizonLoop](https://horizonloop.com) project.
